@@ -1,16 +1,16 @@
 # Message-Manager
 A simple CLI message manager to store messages. 
 
-#Features
+# Features
 - Add and store messages 
 - View all messages together 
 - View a random message
 - Delete a message
-- Update/ edit a message (SOON TO BE ADDED) 
+- Update/ edit a message 
 
-#Modules
+# Modules
 - Random module
 
-#Languages
+# Languages
 - Python
 
