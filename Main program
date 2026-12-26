@@ -31,7 +31,8 @@ while exitStatus.lower() != "exit" and exitStatus.lower() != "yes":
     #View random message
     elif action.lower()== "view a random message":
         if messages.get("Message"):
-            print(random.choice(messages["Message"]))
+            idx=random.randrange(len(messages["Message"]))
+            print(messages["Message"] [idx], "-", messages["Sender"][idx])
         else:
             print("There are currently no messages to view.")
     #View all messages
