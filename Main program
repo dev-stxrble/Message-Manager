@@ -71,23 +71,27 @@ while exitStatus.lower() != "exit" and exitStatus.lower() != "yes":
                 print("This message does not exist.")
         else:
             print("There are currently no messages to delete.")
-    elif action.lower()== "update a message" or action.lower()== "edit a message":
-        print("Here is all of the messages: ")
-        for message, sender in zip(messages["Message"], messages["Sender"]):
-            print("\"", message, "\"", "-", sender)
-        message_to_edit= input("Which message would you like to update?")
-        if message_to_edit in messages["Message"]:
-            new_message= input("What should the message be updated to?")
-            update_confirm= input("Are you sure you want to change the message?")
-            if update_confirm.lower()== "yes":
-                idx=messages["Message"].index(message_to_edit)
-                messages["Message"][idx]=(new_message)
-                print("The message has been updated.")
-            else:
-                print("No changes have been made to the message.")
-        elif message_to_edit not in messages["Message"]:
-                print("This message does not exist.")
             
+    # Update/edit a message
+    elif action.lower()== "update a message" or action.lower()== "edit a message":
+        if messages.get("Message"):
+            print("Here is all of the messages: ")
+            for message, sender in zip(messages["Message"], messages["Sender"]):
+                print("\"", message, "\"", "-", sender)
+            message_to_edit= input("Which message would you like to update?")
+            if message_to_edit in messages["Message"]:
+                new_message= input("What should the message be updated to?")
+                update_confirm= input("Are you sure you want to change the message?")
+                if update_confirm.lower()== "yes":
+                    idx=messages["Message"].index(message_to_edit)
+                    messages["Message"][idx]=(new_message)
+                    print("The message has been updated.")
+                else:
+                    print("No changes have been made to the message.")
+            elif message_to_edit not in messages["Message"]:
+                    print("This message does not exist.")
+        else:
+            print("There are currently no messages to edit.")
         
     #Error message if invalid action is inputted
     else:
