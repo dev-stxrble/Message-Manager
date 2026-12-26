@@ -1,0 +1,80 @@
+#Import random module
+import random
+
+#Creation of message dictionary+ initial message.
+messages={
+    "Sender" : [input("Enter sender: ")],
+    "Message" : [input("Enter message: ")]
+}
+
+#Option to exit program.
+exitStatus=input("Would you like to exit? ")
+
+#While program has not been exited--
+ #Display message options
+while exitStatus.lower() != "exit" and exitStatus.lower() != "yes":
+    print("What would you like to do next: ")
+    action=input(
+        "Add a new message,"
+        "view a random message,"
+        "view all messages,"
+        "delete a message,"
+        "update a message,"
+        "or exit. "
+        )
+       
+    #Additon of a new message
+    if action.lower()=="add a new message":
+        messages["Sender"].append(input("Enter sender: "))
+        messages["Message"].append(input("Enter message: "))
+   
+    #View random message
+    elif action.lower()== "view a random message":
+        if messages.get("Message"):
+            print(random.choice(messages["Message"]))
+        else:
+            print("There are currently no messages to view.")
+    #View all messages
+    elif action.lower()== "view all messages":
+        if messages.get("Message"):
+            for message, sender in zip(messages["Message"], messages["Sender"]):
+                print("\"", message, "\"", "-", sender)
+               
+        else:
+            print("There are currently no messages to view.")
+           
+    #Deletion of a message--
+        #Display all messages (along with sender) to user
+        #Ask user which message they would like to delete
+        #Confirm the message exists within dictionary
+        #Ask user to confirm message deletion
+        #Delete message
+    elif action.lower()== "delete a message":
+        messageNum=0
+        if messages.get("Message"):
+            print("Here is all of the messages: ")
+            for message, sender in zip(messages["Message"], messages["Sender"]):
+                print("\"", message, "\"", "-", sender)
+                messageNum+= 1
+            deleted_message=input("Which message would you like to delete: ")
+            if deleted_message in messages["Message"]:
+                deleteConfirm=input("Are you sure you want to delete this message? It cannot be recovered.")
+                if deleteConfirm.lower()== "yes":
+                    messages["Message"].remove(deleted_message)
+                    print("The message was deleted.")
+                else:
+                    print("The message was not deleted.")
+            elif deleted_message not in messages["Message"]:
+                print("This message does not exist.")
+        else:
+            print("There are currently no messages to delete.")
+       
+    #Error message if invalid action is inputted
+    else:
+        print("Sorry, this action is invalid.")
+       
+    #Ask user if they want to exit after action
+    exitStatus=input("Would you like to exit? ")
+   
+#Exit program
+print("Exiting session.")
